@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Video Clone</title>
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Amazon Ember", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body{
+    background:#00050d;
+    color:white;
+    overflow-x:hidden;
+}
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    height:80px;
+    background:#000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
+    z-index:1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#00a8e1;
+}
+
+.nav-links{
+    display:flex;
+    gap:40px;
+    font-size:18px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+}
+
+.right-nav{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.join-btn{
+    background:#00a8e1;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:4px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition: background 0.3s;
+}
+.join-btn:hover {
+    background:#0091c3;
+}
+
+.section{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+}
+
+.hero{
+    background:#000;
+    display:flex;
+    justify-content:space-between;
+}
+
+.left{
+    width:50%;
+    padding-left:70px;
+}
+
+.left h1{
+    font-size:64px;
+    margin-bottom:20px;
+    line-height:1.1;
+    font-weight:400;
+}
+
+.left p{
+    font-size:24px;
+    line-height:1.4;
+    margin-bottom:40px;
+    font-weight:400;
+}
+
+.plan-btn{
+    width:100%;
+    max-width:550px;
+    background:#00a8e1;
+    color:white;
+    border:none;
+    border-radius:4px;
+    padding:20px;
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:15px;
+    cursor:pointer;
+    transition: background 0.3s;
+}
+.plan-btn:hover{
+    background:#0091c3;
+}
+
+.small{
+    text-align:center;
+    font-size:20px;
+    margin-bottom:35px;
+    font-weight:bold;
+}
+
+.right{
+    width:50%;
+    height:100vh;
+    background:url('https://m.media-amazon.com/images/G/31/AmazonVideo/2019/MLP.jpg');
+    background-size:cover;
+    background-position:center;
+}
+
+.rent-section{
+    background:#000;
+}
+
+.rent-left{
+    width:50%;
+    padding-left:70px;
+}
+
+.rent-left h1{
+    font-size:72px;
+    margin-bottom:40px;
+}
+
+.rent-left p{
+    font-size:25px;
+    margin-bottom:40px;
+}
+
+.rent-btn{
+    background:#00a8e1;
+    color:white;
+    border:none;
+    padding:18px 35px;
+    border-radius:4px;
+    font-size:20px;
+    font-weight:700;
+    cursor:pointer;
+    transition: background 0.3s;
+}
+.rent-btn:hover{
+    background:#0091c3;
+}
+
+.rent-right{
+    width:50%;
+    height:100vh;
+    background:url('https://m.media-amazon.com/images/G/31/AmazonVideo/2021/X-site/MLP/TVOD/TVOD_MLP_Right.jpg');
+    background-size:cover;
+    background-position:center;
+}
+
+.subscriptions{
+    min-height:100vh;
+    background:#00050d;
+    display:flex;
+    align-items:center;
+    padding:80px;
+}
+
+.sub-left{
+    width:50%;
+}
+
+.sub-left h1{
+    font-size:72px;
+    margin-bottom:40px;
+}
+
+.sub-left p{
+    font-size:24px;
+    line-height:1.5;
+}
+
+.sub-right{
+    width:50%;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.card{
+    height:170px;
+    background:linear-gradient(to right,#3a8fbe,#122b74);
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:34px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.footer{
+    background:#222;
+    text-align:center;
+    padding:40px;
+}
+
+.footer h2{
+    margin-bottom:20px;
+}
+
+.footer a{
+    color:#79b8ff;
+    text-decoration:none;
+    margin:0 20px;
+    font-size:20px;
+}
+
+.footer p{
+    margin-top:20px;
+    color:#aaa;
+    font-size:18px;
+}
+
+@media(max-width:1200px){
+
+.hero,
+.rent-section,
+.subscriptions{
+    flex-direction:column;
+}
+
+.left,
+.right,
+.rent-left,
+.rent-right,
+.sub-left,
+.sub-right{
+    width:100%;
+}
+
+.plan-btn{
+    width:90%;
+}
+
+.sub-right{
+    grid-template-columns:repeat(2,1fr);
+}
+
+.left h1,
+.rent-left h1,
+.sub-left h1{
+    font-size:50px;
+}
+}
+
+@media(max-width:768px){
+
+.nav-links{
+    display:none;
+}
+
+.left h1,
+.rent-left h1,
+.sub-left h1{
+    font-size:40px;
+}
+
+.left p,
+.rent-left p,
+.sub-left p{
+    font-size:18px;
+}
+
+.plan-btn{
+    width:90%;
+    font-size:20px;
+}
+
+.sub-right{
+    grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">prime <span>video</span></div>
+
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Free to me</a>
+        <a href="#">Movies</a>
+        <a href="#">TV shows</a>
+        <a href="#">Live TV</a>
+        <a href="#">Subscriptions</a>
+    </div>
+
+    <div class="right-nav">
+        <span>🔍</span>
+        <span>EN ▼</span>
+        <span>⚫</span>
+        <button class="join-btn">Join Prime</button>
+    </div>
+</div>
+
+<section class="section hero">
+
+    <div class="left">
+
+        <h1>Welcome to Prime Video</h1>
+
+        <p>
+            Watch the latest movies, TV shows, and award-winning
+            Amazon Originals
+        </p>
+
+        <button class="plan-btn">
+            Join Prime Lite at ₹799/year
+        </button>
+
+        <div class="small">
+            Effectively ₹67/month
+        </div>
+
+        <button class="plan-btn">
+            Join Prime Annual at ₹1499/year
+        </button>
+
+        <div class="small">
+            Effectively ₹125/month
+        </div>
+
+        <button class="plan-btn">
+            Join Prime Monthly at ₹299/month
+        </button>
+
+        <br><br>
+
+        <button class="plan-btn">
+            Compare All Plans
+        </button>
+
+    </div>
+
+    <div class="right"></div>
+
+</section>
+
+<section class="section rent-section">
+
+    <div class="rent-left">
+
+        <h1>Movie rentals on Prime Video</h1>
+
+        <p>
+            Early Access to new movies,
+            before digital subscription
+        </p>
+
+        <button class="rent-btn">
+            Rent now
+        </button>
+
+    </div>
+
+    <div class="rent-right"></div>
+
+</section>
+
+<section class="subscriptions">
+
+    <div class="sub-left">
+
+        <h1>
+            Your favorite subscriptions
+            all in one place
+        </h1>
+
+        <p>
+            Customers can subscribe to get access
+            to a variety of premium and specialty
+            content, easily accessible within
+            the Prime Video app.
+        </p>
+
+    </div>
+
+    <div class="sub-right">
+
+        <div class="card">Apple TV</div>
+        <div class="card">MovieSphere+</div>
+        <div class="card">Lionsgate</div>
+
+        <div class="card">Goldmines</div>
+        <div class="card">Anime Times</div>
+        <div class="card">Manorama</div>
+
+        <div class="card">Chaupal</div>
+        <div class="card">BBC Player</div>
+        <div class="card">League Pass</div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+
+    <h2>prime video</h2>
+
+    <a href="#">Terms and Privacy Notice</a>
+    <a href="#">Send us feedback</a>
+    <a href="#">Help</a>
+
+    <p>
+        © 1996-2026, Amazon.com, Inc. or its affiliates
+    </p>
+
+</footer>
+
+</body>
+</html>
